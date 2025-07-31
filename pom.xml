@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.chsframework.core</groupId>
+		<artifactId>chs-ecom-parent</artifactId>
+		<version>0.0.3-SNAPSHOT</version>
+	</parent>
+	
+	<groupId>com.chs.rxhms</groupId>
+	<artifactId>rxhms-api</artifactId>
+	<name>RxHMS REST API Application</name>
+	<description>RxHMS Api Application</description>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.chsframework.core</groupId>
+			<artifactId>chs-ecom-commons</artifactId>
+			<version>0.0.3-SNAPSHOT</version>
+		</dependency>
+	</dependencies>
+	
+	<repositories>
+		<repository>
+			<id>myRepository</id>
+			<name>Artifactory-releases</name>
+			<url>http://3.6.215.213:8081/artifactory/chs-core/</url>
+		</repository>
+		<repository>
+			<id>Default</id>
+			<name>maven-central</name>
+			<url>https://repo1.maven.org/maven2/</url>
+		</repository>
+	</repositories>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			
+		</plugins>
+	</build>
+
+	
+
+</project>
