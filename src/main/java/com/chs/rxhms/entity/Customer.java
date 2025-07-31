@@ -31,23 +31,17 @@ public class Customer implements Serializable {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	private String firstName;
-	private String middleName;
-	private String lastName;
-	private String username;
-	@Enumerated(EnumType.STRING)
+    private String uhid;
+    private String firstName;
+    private String middleName;
+    private String lastName;
+    private String username;
+    @Enumerated(EnumType.STRING)
 	private GenderType gender;
-	private LocalDate dob;
-	private Integer anniversary;
-	private String mobileNumber;
-	private String emailId;
-	private Long referredBy;
-	private String prefLang;
-	private LocalDateTime registeredOn;
-	private String currency;
-
-	public String getFullName() {
-		return this.firstName + ' ' + this.lastName;
-	}
-
+    private LocalDate dob;
+    private String mobileNumber;
+    private String emailId;
+    private Long referredBy;
+    private LocalDateTime registeredOn;
+    private Long parentId;
 }

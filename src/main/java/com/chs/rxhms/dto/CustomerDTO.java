@@ -23,6 +23,7 @@ import lombok.ToString;
 public class CustomerDTO {
 
 	private Long id;
+	private String uhid;
 	private String firstName;
 	private String middleName;
 	private String lastName;
@@ -30,12 +31,9 @@ public class CustomerDTO {
 	@Enumerated(EnumType.STRING)
 	private GenderType gender;
 	private LocalDate dob;
-	private Integer anniversary;
 	private String mobileNumber;
 	private String emailId;
 	private Long referredBy;
-	private String prefLang;
 	private LocalDateTime registeredOn;
-	private String currency;
-
+	private Long parentId;
 }
