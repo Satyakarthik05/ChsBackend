@@ -10,7 +10,6 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 
-
 @Configuration
 public class AppConfig {
 
@@ -31,6 +30,10 @@ public class AppConfig {
 		CorsConfiguration config = new CorsConfiguration();
 		config.setAllowCredentials(true);
 		config.addAllowedOrigin("http://localhost:3000");
+		config.addAllowedOrigin("http://localhost:3001");
+		config.addAllowedOrigin("http://13.204.131.57");
+		config.addAllowedOrigin("http://13.204.131.57:3001");
+		config.addAllowedOrigin("http://13.204.131.57:3000");
 		config.addAllowedHeader("*");
 		config.addAllowedMethod("GET");
 		config.addAllowedMethod("POST");
