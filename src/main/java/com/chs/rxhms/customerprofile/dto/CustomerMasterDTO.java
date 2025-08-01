@@ -1,4 +1,4 @@
-package com.chs.rxhms.dto;
+package com.chs.rxhms.customerprofile.dto;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -20,7 +20,7 @@ import lombok.ToString;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = { "id" })
-public class CustomerDTO {
+public class CustomerMasterDTO {
 
 	private Long id;
 	private String uhid;

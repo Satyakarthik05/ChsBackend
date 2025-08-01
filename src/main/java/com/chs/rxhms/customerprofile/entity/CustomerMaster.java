@@ -1,4 +1,4 @@
-package com.chs.rxhms.entity;
+package com.chs.rxhms.customerprofile.entity;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -22,12 +22,13 @@ import lombok.ToString;
 @Setter
 @ToString()
 @EqualsAndHashCode(of = { "id" })
-public class Customer implements Serializable {
+public class CustomerMaster implements Serializable {
+
 
 	/**
 	 * 
 	 */
-	private static final long serialVersionUID = -2796331147366420744L;
+	private static final long serialVersionUID = 3639991558605669851L;
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;

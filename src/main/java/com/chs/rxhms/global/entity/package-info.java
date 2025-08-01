@@ -1,0 +1,1 @@
+package com.chs.rxhms.global.entity;

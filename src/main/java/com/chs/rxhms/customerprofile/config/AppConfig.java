@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.chs.rxhms.config;
+package com.chs.rxhms.customerprofile.config;
 
 import org.chsframework.core.commons.exception.ChsCoreException;
 import org.chsframework.core.commons.service.ErrorExceptionsService;
