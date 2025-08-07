@@ -1,0 +1,75 @@
+package com.chs.rxhms.voipcalling.api;
+
+import com.chs.rxhms.voipcalling.entity.User;
+import com.chs.rxhms.voipcalling.entity.CallRecord;
+import com.chs.rxhms.voipcalling.service.AdminService;
+import org.springframework.core.io.Resource;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/admin")
+public class AdminController {
+    private final AdminService adminService;
+
+    public AdminController(AdminService adminService) {
+        this.adminService = adminService;
+    }
+
+    @GetMapping("/doctors")
+    public ResponseEntity<List<User>> getAllDoctors() {
+        return ResponseEntity.ok(adminService.getAllDoctors());
+    }
+
+    @GetMapping("/patients")
+    public ResponseEntity<List<User>> getAllPatients() {
+        return ResponseEntity.ok(adminService.getAllPatients());
+    }
+
+    @GetMapping("/call-records")
+    public ResponseEntity<List<CallRecord>> getAllCallRecords() {
+        return ResponseEntity.ok(adminService.getAllCallRecords());
+    }
+
+    @GetMapping("/call-records/doctor/{doctorId}")
+    public ResponseEntity<List<CallRecord>> getCallRecordsByDoctor(@PathVariable String doctorId) {
+        return ResponseEntity.ok(adminService.getCallRecordsByDoctor(doctorId));
+    }
+
+    @GetMapping("/call-records/patient/{patientId}")
+    public ResponseEntity<List<CallRecord>> getCallRecordsByPatient(@PathVariable String patientId) {
+        return ResponseEntity.ok(adminService.getCallRecordsByPatient(patientId));
+    }
+
+    @GetMapping("/recordings/{recordingId}")
+    public ResponseEntity<Resource> getRecording(@PathVariable Long recordingId) {
+        Resource recording = adminService.getRecordingFile(recordingId);
+        
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("application/octet-stream"))
+                .header(HttpHeaders.CONTENT_DISPOSITION, 
+                        "attachment; filename=\"" + recording.getFilename() + "\"")
+                .body(recording);
+    }
+
+    @PutMapping("/users/{userId}")
+    public ResponseEntity<User> updateUser(@PathVariable Long userId, @RequestBody User userDetails) {
+        return ResponseEntity.ok(adminService.updateUser(userId, userDetails));
+    }
+
+    @DeleteMapping("/users/{userId}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long userId) {
+        adminService.deleteUser(userId);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/transcribe/{callId}")
+    public ResponseEntity<String> transcribeCall(@PathVariable Long callId) {
+        String transcription = adminService.transcribeCallRecording(callId);
+        return ResponseEntity.ok(transcription);
+    }
+}

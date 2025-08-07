@@ -25,14 +25,20 @@ import jakarta.persistence.EntityManagerFactory;
 @EnableJpaRepositories(
 	    basePackages = {
 	            "org.chsframework.core.commons.repository",
-	            "com.chs.rxhms.customerprofile.repository"                  
+	            "com.chs.rxhms.customerprofile.repository"  ,
+                "com.chs.rxhms.voipcalling.repository"  ,
+                "com.chs.rxhms.Gps.repository"    ,
+                "com.chs.rxhms.chatbot.repository"          
 	        },
 	    entityManagerFactoryRef = "primaryEntityManagerFactory",
 	    transactionManagerRef = "primaryTransactionManager"
 	)
 @EntityScan(basePackages = {
 	    "org.chsframework.core.commons.entity",
-	    "com.chs.rxhms.customerprofile.entity"
+	    "com.chs.rxhms.customerprofile.entity",
+        "com.chs.rxhms.voipcalling.entity",
+        "com.chs.rxhms.Gps.entity",
+        "com.chs.rxhms.chatbot.entity"
 	    })
 public class PrimaryDatasourceConfig {
 
@@ -64,7 +70,7 @@ public class PrimaryDatasourceConfig {
 
         return builder
             .dataSource(datasource)
-            .packages("com.chs.rxhms.customerprofile.entity","org.chsframework.core.commons.entity")
+            .packages("com.chs.rxhms.customerprofile.entity","org.chsframework.core.commons.entity","com.chs.rxhms.voipcalling.entity","com.chs.rxhms.Gps.entity","com.chs.rxhms.chatbot.entity")
             .persistenceUnit("primary")
             .properties(properties)
             .build();
