@@ -1,7 +1,7 @@
-package com.chs.rxhms.voipcalling;
+package com.chs.rxhms.VoipCall;
 
-import com.chs.rxhms.voipcalling.entity.CallRecord;
-import com.chs.rxhms.voipcalling.repository.CallRecordRepository;
+import com.chs.rxhms.VoipCall.model.CallRecord;
+import com.chs.rxhms.VoipCall.repository.CallRecordRepository;
 import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,37 +40,46 @@ public class SignalingHandler extends TextWebSocketHandler {
         String type = json.getString("type");
         String userId = json.optString("userId");
 
-        switch (type) {
+       switch (type) {
             case "join":
                 users.put(userId, session);
                 logger.info("User {} joined (Total: {})", userId, users.size());
                 break;
+
             case "incoming_call":
                 handleIncomingCall(json);
                 break;
+
             case "call_accepted":
                 handleCallAccepted(json);
                 break;
+
             case "call_rejected":
                 handleCallRejected(json);
                 break;
+
             case "end_call":
                 handleCallEnded(json);
                 break;
+
             case "mute_status":
                 handleMuteStatus(json);
                 break;
+
             case "unmute_request":
                 handleUnmuteRequest(json);
                 break;
+
             case "unmute_response":
                 handleUnmuteResponse(json);
                 break;
+
             case "offer":
             case "answer":
             case "candidate":
                 forwardMessage(json);
                 break;
+
             default:
                 logger.warn("Unknown message type: {}", type);
         }
@@ -93,6 +102,7 @@ public class SignalingHandler extends TextWebSocketHandler {
         String receiverId = json.getString("to");
         String callerName = json.optString("callerName", "Unknown");
 
+        // Save call start time
         CallRecord call = new CallRecord();
         call.setCallerId(callerId);
         call.setReceiverId(receiverId);
@@ -138,6 +148,7 @@ public class SignalingHandler extends TextWebSocketHandler {
             logger.info("Call rejected notification sent to {}", callerId);
         }
 
+        // Optional: Mark call as ended if rejected
         callRecordRepository.findTopByCallerIdAndReceiverIdOrderByStartTimeDesc(callerId, rejectorId)
                 .ifPresent(record -> {
                     record.setEndTime(LocalDateTime.now());
@@ -146,27 +157,29 @@ public class SignalingHandler extends TextWebSocketHandler {
     }
 
     private void handleCallEnded(JSONObject json) throws Exception {
-        String callerId = json.getString("from");
-        String receiverId = json.getString("to");
+    String callerId = json.getString("from");
+    String receiverId = json.getString("to");
 
-        String otherParticipantId = callerId.equals(json.getString("from")) ? receiverId : callerId;
-        WebSocketSession otherSession = users.get(otherParticipantId);
-        
-        if (otherSession != null && otherSession.isOpen()) {
-            JSONObject endNotification = new JSONObject();
-            endNotification.put("type", "end_call");
-            endNotification.put("from", callerId);
-            otherSession.sendMessage(new TextMessage(endNotification.toString()));
-            logger.info("Sent end call notification to {}", otherParticipantId);
-        }
-
-        callRecordRepository.findTopByCallerIdAndReceiverIdOrderByStartTimeDesc(callerId, receiverId)
-                .ifPresent(record -> {
-                    record.setEndTime(LocalDateTime.now());
-                    callRecordRepository.save(record);
-                    logger.info("Call ended: {} → {}", callerId, receiverId);
-                });
+    // Notify the other participant that the call has ended
+    String otherParticipantId = callerId.equals(json.getString("from")) ? receiverId : callerId;
+    WebSocketSession otherSession = users.get(otherParticipantId);
+    
+    if (otherSession != null && otherSession.isOpen()) {
+        JSONObject endNotification = new JSONObject();
+        endNotification.put("type", "end_call");
+        endNotification.put("from", callerId);
+        otherSession.sendMessage(new TextMessage(endNotification.toString()));
+        logger.info("Sent end call notification to {}", otherParticipantId);
     }
+
+    // Update call record
+    callRecordRepository.findTopByCallerIdAndReceiverIdOrderByStartTimeDesc(callerId, receiverId)
+            .ifPresent(record -> {
+                record.setEndTime(LocalDateTime.now());
+                callRecordRepository.save(record);
+                logger.info("Call ended: {} → {}", callerId, receiverId);
+            });
+}
 
     @Override
     public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
@@ -174,7 +187,8 @@ public class SignalingHandler extends TextWebSocketHandler {
         logger.info("WebSocket disconnected: {}", session.getId());
     }
 
-    private void handleMuteStatus(JSONObject json) throws Exception {
+
+      private void handleMuteStatus(JSONObject json) throws Exception {
         String from = json.getString("from");
         String to = json.getString("to");
         boolean isMuted = json.getBoolean("isMuted");

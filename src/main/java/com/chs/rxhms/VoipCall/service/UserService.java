@@ -1,7 +1,7 @@
-package com.chs.rxhms.voipcalling.service;
+package com.chs.rxhms.VoipCall.service;
 
-import com.chs.rxhms.voipcalling.entity.User;
-import com.chs.rxhms.voipcalling.repository.UserRepository;
+import com.chs.rxhms.VoipCall.model.User;
+import com.chs.rxhms.VoipCall.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.util.List;

@@ -1,11 +1,11 @@
-package com.chs.rxhms.voipcalling.config;
+package com.chs.rxhms.VoipCall;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.socket.config.annotation.EnableWebSocket;
 import org.springframework.web.socket.config.annotation.WebSocketConfigurer;
 import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry;
 
-import com.chs.rxhms.voipcalling.SignalingHandler;
+import com.chs.rxhms.VoipCall.SignalingHandler;
 
 @Configuration
 @EnableWebSocket
@@ -20,7 +20,6 @@ public class WebSocketConfig implements WebSocketConfigurer {
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         registry.addHandler(signalingHandler, "/signal")
-                .setAllowedOrigins("*");
-                 
+                .setAllowedOrigins("*"); // Allow all origins for testing
     }
 }

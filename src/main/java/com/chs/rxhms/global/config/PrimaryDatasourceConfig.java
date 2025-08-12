@@ -26,7 +26,7 @@ import jakarta.persistence.EntityManagerFactory;
 	    basePackages = {
 	            "org.chsframework.core.commons.repository",
 	            "com.chs.rxhms.customerprofile.repository"  ,
-                "com.chs.rxhms.voipcalling.repository"  ,
+                "com.chs.rxhms.VoipCall.model"  ,
                 "com.chs.rxhms.Gps.repository"    ,
                 "com.chs.rxhms.chatbot.repository"          
 	        },
@@ -36,7 +36,7 @@ import jakarta.persistence.EntityManagerFactory;
 @EntityScan(basePackages = {
 	    "org.chsframework.core.commons.entity",
 	    "com.chs.rxhms.customerprofile.entity",
-        "com.chs.rxhms.voipcalling.entity",
+        "com.chs.rxhms.VoipCall.model",
         "com.chs.rxhms.Gps.entity",
         "com.chs.rxhms.chatbot.entity"
 	    })

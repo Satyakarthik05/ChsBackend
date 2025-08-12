@@ -1,8 +1,8 @@
-package com.chs.rxhms.voipcalling.api;
+package com.chs.rxhms.VoipCall.controller;
 
-import com.chs.rxhms.voipcalling.SignalingHandler;
-import com.chs.rxhms.voipcalling.dto.CallRecordingDTO;
-import com.chs.rxhms.voipcalling.entity.CallRecord;
+import com.chs.rxhms.VoipCall.SignalingHandler;
+import com.chs.rxhms.VoipCall.dto.CallRecordingDTO;
+import com.chs.rxhms.VoipCall.model.CallRecord;
 import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,7 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
-import com.chs.rxhms.voipcalling.repository.CallRecordRepository;
+import com.chs.rxhms.VoipCall.repository.CallRecordRepository;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -61,17 +61,20 @@ public class CallController {
             return ResponseEntity.badRequest().body("Receiver not available");
         }
     }
-
-    @PostMapping("/save")
-    public ResponseEntity<?> saveCallRecording(@RequestBody CallRecordingDTO recordingDTO) {
-        try {
-            CallRecord callRecord = new CallRecord();
-            callRecord.setCallerId(recordingDTO.getCallerId());
-            callRecord.setReceiverId(recordingDTO.getReceiverId());
-            callRecord.setStartTime(recordingDTO.getStartTime().atZone(ZoneId.systemDefault()).toLocalDateTime());
-            callRecord.setEndTime(recordingDTO.getEndTime().atZone(ZoneId.systemDefault()).toLocalDateTime());
-            callRecord.setDuration(recordingDTO.getDuration());
+@PostMapping("/save")
+public ResponseEntity<?> saveCallRecording(@RequestBody CallRecordingDTO recordingDTO) {
+    try {
+        CallRecord callRecord = new CallRecord();
+        callRecord.setCallerId(recordingDTO.getCallerId());
+        callRecord.setReceiverId(recordingDTO.getReceiverId());
+        
+        // These will now parse automatically if the input is in ISO-8601 format
+        callRecord.setStartTime(recordingDTO.getStartTime().atZone(ZoneId.systemDefault()).toLocalDateTime());
+        callRecord.setEndTime(recordingDTO.getEndTime().atZone(ZoneId.systemDefault()).toLocalDateTime());
+        
+        callRecord.setDuration(recordingDTO.getDuration());
             
+            // Save video file
             String uploadDir = "call_recordings";
             Path uploadPath = Paths.get(uploadDir);
             

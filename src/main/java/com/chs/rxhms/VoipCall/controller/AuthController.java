@@ -1,11 +1,9 @@
-package com.chs.rxhms.voipcalling.api;
+package com.chs.rxhms.VoipCall.controller;
 
-import com.chs.rxhms.voipcalling.entity.User;
-import com.chs.rxhms.voipcalling.service.UserService;
+import com.chs.rxhms.VoipCall.model.User;
+import com.chs.rxhms.VoipCall.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.chs.rxhms.voipcalling.dto.LoginRequest;
-
 
 @RestController
 @RequestMapping("/api/auth")
@@ -25,12 +23,32 @@ public class AuthController {
     public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
         User user = userService.authenticate(loginRequest.getUsername(), loginRequest.getPassword());
         if (user != null) {
-            user.setPassword(null);
+            user.setPassword(null); // hide password in response
             return ResponseEntity.ok(user);
         } else {
             return ResponseEntity.status(401).body("Invalid username or password");
         }
     }
 
-   
+    // DTO for login request
+    static class LoginRequest {
+        private String username;
+        private String password;
+
+        public String getUsername() {
+            return username;
+        }
+
+        public void setUsername(String username) {
+            this.username = username;
+        }
+
+        public String getPassword() {
+            return password;
+        }
+
+        public void setPassword(String password) {
+            this.password = password;
+        }
+    }
 }

@@ -1,23 +1,25 @@
-package com.chs.rxhms.voipcalling.dto;
+package com.chs.rxhms.VoipCall.dto;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 
 public class CallRecordingDTO {
     private String callerId;
     private String receiverId;
-    private Instant startTime;
-    private Instant endTime;
+   private Instant startTime;  // Changed from String
+    private Instant endTime; 
     private String duration;
-    private String recording;
+    private String recording;  // Base64 encoded recording
     private String fileName;
 
+    // Getters and Setters
     public String getCallerId() { return callerId; }
     public void setCallerId(String callerId) { this.callerId = callerId; }
     
     public String getReceiverId() { return receiverId; }
     public void setReceiverId(String receiverId) { this.receiverId = receiverId; }
     
-    public Instant getStartTime() { return startTime; }
+ public Instant getStartTime() { return startTime; }
     public void setStartTime(Instant startTime) { this.startTime = startTime; }
     
     public Instant getEndTime() { return endTime; }

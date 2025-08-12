@@ -1,14 +1,16 @@
-package com.chs.rxhms.voipcalling.service;
+package com.chs.rxhms.VoipCall.service;
 
-import com.chs.rxhms.voipcalling.entity.User;
-import com.chs.rxhms.voipcalling.entity.CallRecord;
-import com.chs.rxhms.voipcalling.repository.UserRepository;
-import com.chs.rxhms.voipcalling.repository.CallRecordRepository;
+import com.chs.rxhms.VoipCall.model.User;
+import com.chs.rxhms.VoipCall.model.CallRecord;
+import com.chs.rxhms.VoipCall.repository.UserRepository;
+import com.chs.rxhms.VoipCall.repository.CallRecordRepository;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.*;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.core.io.FileSystemResource;
@@ -17,6 +19,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,7 +29,8 @@ public class AdminService {
     private final CallRecordRepository callRecordRepository;
     private final Path recordingStorageLocation;
 
-    public AdminService(UserRepository userRepository, CallRecordRepository callRecordRepository) {
+    public AdminService(UserRepository userRepository, 
+                       CallRecordRepository callRecordRepository) {
         this.userRepository = userRepository;
         this.callRecordRepository = callRecordRepository;
         this.recordingStorageLocation = Paths.get("call_recordings").toAbsolutePath().normalize();
@@ -99,26 +103,30 @@ public class AdminService {
     public void deleteUser(Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found with id " + userId));
+        
         userRepository.delete(user);
     }
 
     public String transcribeCallRecording(Long callRecordId) {
-        CallRecord callRecord = callRecordRepository.findById(callRecordId)
-                .orElseThrow(() -> new RuntimeException("Recording not found with id " + callRecordId));
+    CallRecord callRecord = callRecordRepository.findById(callRecordId)
+            .orElseThrow(() -> new RuntimeException("Recording not found with id " + callRecordId));
 
-        Path filePath = this.recordingStorageLocation.resolve(callRecord.getRecordingPath()).normalize();
-        FileSystemResource fileResource = new FileSystemResource(filePath.toFile());
+    Path filePath = this.recordingStorageLocation.resolve(callRecord.getRecordingPath()).normalize();
+    FileSystemResource fileResource = new FileSystemResource(filePath.toFile());
 
-        MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
-        body.add("audio", fileResource);
+    // Prepare multipart request
+    MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+    body.add("audio", fileResource);
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+    HttpHeaders headers = new HttpHeaders();
+    headers.setContentType(MediaType.MULTIPART_FORM_DATA);
 
-        HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
-        RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<String> response = restTemplate.postForEntity("http://192.168.29.164:8080/api/transcribe", requestEntity, String.class);
+    HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
 
-        return response.getBody();
-    }
+    // Send POST request
+    RestTemplate restTemplate = new RestTemplate();
+    ResponseEntity<String> response = restTemplate.postForEntity("http://192.168.29.164:8080/api/transcribe", requestEntity, String.class);
+
+    return response.getBody(); // Return transcription result
+}
 }

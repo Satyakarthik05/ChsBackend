@@ -7,8 +7,8 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import static org.springframework.security.config.Customizer.withDefaults;
 
+import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 @EnableWebSecurity
@@ -22,12 +22,17 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-        .cors(withDefaults())
-            .csrf().disable() // ✅ Required for WebSocket connections
+            .cors(withDefaults())
+            .csrf().disable() // ✅ Disabled for API testing
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/signal/**").permitAll() // ✅ Allow WebSocket endpoint
-                .anyRequest().authenticated()              // Require auth for others
+                .requestMatchers("/signal/**").permitAll()      
+                .requestMatchers("/api/users/role-view").permitAll()
+                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/admin/**").permitAll()
+                .requestMatchers("/api/questions/**").permitAll()
+                .anyRequest().authenticated()                
             );
+
         return http.build();
     }
 }

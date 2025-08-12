@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: rxhms-api
+
+  config:
+    import: optional:configserver:http://13.204.131.57:9998
+    label: master
+
+  profiles:
+    active: dev
+
+  datasource:
+    primary:
+      url: jdbc:mysql://localhost:3306/voipcall_db
+      username: root
+      password: Satya12@
+      driver-class-name: com.mysql.cj.jdbc.Driver

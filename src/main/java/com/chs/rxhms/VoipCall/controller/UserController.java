@@ -1,7 +1,7 @@
-package com.chs.rxhms.voipcalling.api;
+package com.chs.rxhms.VoipCall.controller;
 
-import com.chs.rxhms.voipcalling.entity.User;
-import com.chs.rxhms.voipcalling.service.UserService;
+import com.chs.rxhms.VoipCall.model.User;
+import com.chs.rxhms.VoipCall.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
